@@ -41,8 +41,8 @@ seen the term before.
 Research Resources (pages/Resources.py - the file and url_path keep
 their original name; only the displayed title changed), Explore Data
 (pages/Explore_Real_Data.py - the file and url_path keep their original
-name; only the displayed title changed), Method Selection, and Research
-Journeys are grouped together
+name; only the displayed title changed), Method Selection, Research
+Journeys, and Become the Signal are grouped together
 under a "Getting Started" section, each serving a distinct purpose a
 reader needs before or around running an analysis:
 
@@ -52,6 +52,9 @@ reader needs before or around running an analysis:
   question/data.
 - Research Journeys: understand the broader research process and
   workflow.
+- Become the Signal: an interactive 3D experience, embedded from its
+  GitHub Pages copy, that follows one EEG recording through a
+  neurotechnology system.
 
 Research Journeys is meant to have a single visible "Research Journeys"
 entry, pages/Research_Journeys.py, which is a landing page listing every
@@ -141,6 +144,11 @@ sections["Getting Started"] = [
         "pages/Research_Journeys.py",
         title="Research Journeys",
         url_path="Research_Journeys",
+    ),
+    st.Page(
+        "pages/Become_The_Signal.py",
+        title="Become the Signal",
+        url_path="Become_The_Signal",
     ),
 ]
 

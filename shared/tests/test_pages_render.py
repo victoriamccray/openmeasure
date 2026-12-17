@@ -479,9 +479,34 @@ class TestFrontDoorReverseLinks(unittest.TestCase):
         links = [link for link in app.get("page_link") if link.page == "Method_Selection"]
         self.assertEqual(len(links), 1)
 
-    def test_research_journeys_links_to_become_the_signal(self):
-        # The 3D experience is hosted outside the app, so it is a link
-        # button to its published address rather than a page link.
+    def test_become_the_signal_page_embeds_and_links_the_experience(self):
+        # The 3D experience is hosted outside the app, so its own page
+        # links to the published address and embeds it, and points on to
+        # its Streamlit companion.
+        app = AppTest.from_file(
+            str(ENTRYPOINT), default_timeout=LOAD_TIMEOUT_SECONDS
+        )
+        app.run()
+        app.switch_page("pages/Become_The_Signal.py")
+        app.run()
+
+        self.assertFalse(app.exception)
+
+        buttons = app.get("link_button")
+        self.assertEqual(len(buttons), 1)
+        self.assertEqual(
+            buttons[0].proto.url,
+            "https://victoriamccray.github.io/openmeasure/become-the-signal/",
+        )
+        companion = [
+            link for link in app.get("page_link")
+            if link.page == "Multimodal_Signal_Convergence"
+        ]
+        self.assertEqual(len(companion), 1)
+
+    def test_research_journeys_no_longer_lists_become_the_signal(self):
+        # It has its own Getting Started page now, so the journeys list
+        # does not repeat it.
         app = AppTest.from_file(
             str(ENTRYPOINT), default_timeout=LOAD_TIMEOUT_SECONDS
         )
@@ -490,13 +515,7 @@ class TestFrontDoorReverseLinks(unittest.TestCase):
         app.run()
 
         self.assertFalse(app.exception)
-
-        buttons = [b for b in app.get("link_button") if "Become the Signal" in str(b.proto.label)]
-        self.assertEqual(len(buttons), 1)
-        self.assertEqual(
-            buttons[0].proto.url,
-            "https://victoriamccray.github.io/openmeasure/become-the-signal/",
-        )
+        self.assertEqual(len(app.get("link_button")), 0)
 
 
 class TestCrossAnalysisWhatThisMeans(unittest.TestCase):
