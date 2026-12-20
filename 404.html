@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Page Not Found | OpenMeasure</title>
+<script>
+  // GitHub Pages serves this document on a reload of a client-side route.
+  const route = location.pathname.match(/^\/openmeasure\/app\.html\/([A-Za-z0-9_-]+)\/?$/);
+  if (route) {
+    const target = new URL("/openmeasure/app.html", location.origin);
+    target.search = location.search;
+    target.searchParams.set("om_route", route[1]);
+    target.hash = location.hash;
+    location.replace(target.href);
+  }
+</script>
+<h1>Page Not Found</h1>
+<p><a href="/openmeasure/app.html">Open OpenMeasure</a> and select a page from the sidebar.</p>
+</html>

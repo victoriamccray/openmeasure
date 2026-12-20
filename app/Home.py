@@ -204,6 +204,20 @@ sections["Research Journeys (hidden)"] = [
 # without each page having to call it, and without competing with the
 # content above it.
 page = st.navigation(sections)
+
+# Consume a GitHub Pages reload once. Only registered pages can be opened.
+if "om_route" in st.query_params:
+    route = st.query_params["om_route"]
+    del st.query_params["om_route"]
+    destination = next(
+        (item for group in sections.values() for item in group if item.url_path == route),
+        None,
+    )
+    if destination is None:
+        st.warning("Unknown page. Choose a destination from the sidebar.")
+    elif destination.url_path != page.url_path:
+        st.switch_page(destination)
+
 page.run()
 
 render_feedback_control(page.title)
